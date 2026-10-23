@@ -54,8 +54,8 @@ end
 Pars1 = Pars(1:12);
 Pars2 =  [Pars(1); Pars(13:19)];
 
-myScreenStim1 = ScreenStim.Make( myScreenInfo,'stimTTL',Pars1 );
-myScreenStim2 = ScreenStim.Make( myScreenInfo,'stimFlashedGrat',Pars2 );
+myScreenStim1 = ScreenStim.Make( myScreenInfo,'stimTTLSwitch',Pars2 );
+myScreenStim2 = ScreenStim.Make( myScreenInfo,'stimFlashedGrat',Pars1 );
 
 SS = Merge( myScreenInfo, myScreenStim1, myScreenStim2);
 SS.Type = x.Name;
