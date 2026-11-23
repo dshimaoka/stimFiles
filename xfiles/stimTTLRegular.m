@@ -91,10 +91,13 @@ if nPtn > 0
     % Number of cycles
     cycleIdx = floor(ttWave * WaveFreq);
     
-    % Random amplitude for each cycle, uniformly distributed
     if nAmp > 1
-        WaveAmpCycle = WaveAmpMin + ...
-            (WaveAmpMax - WaveAmpMin) * floor(rand(max(cycleIdx)+1, 1) * nAmp) / (nAmp - 1);
+        idx = floor(rand(max(cycleIdx)+1, 1) * nAmp);
+        zero2oneSequence = (exp(idx/(nAmp-1) * log(nAmp)) - 1) / (nAmp - 1); %exponential distribution
+        %zero2oneSequence = floor(rand(max(cycleIdx)+1, 1) * nAmp) / (nAmp
+        %- 1); %linear distribution
+        WaveAmpCycle = round(WaveAmpMin + ...
+            (WaveAmpMax - WaveAmpMin) * zero2oneSequence);
     elseif nAmp == 1
         WaveAmpCycle = WaveAmpMax*ones(max(cycleIdx)+1,1);
     end
