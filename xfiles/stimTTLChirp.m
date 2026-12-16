@@ -87,8 +87,12 @@ end
 %after Wave, reset to the 1st ptn
 % nFlips =  ceil((ntWavestop-ntWavestart)/fs*2);
 nFlips = sum(diff(SS.WaveStim.Waves(:,2))>0);
-if mod(nFlips,2) == 1
-    SS.WaveStim.Waves(end,2) = 5;
+if mod(nFlips,2) == 0
+    SS.WaveStim.Waves([nt+1 nt+2],1) = [0 0];
+    SS.WaveStim.Waves([nt+1 nt+2],2) = [0 5];
+else
+    SS.WaveStim.Waves([nt+1 nt+2],1) = [0 0];
+    SS.WaveStim.Waves([nt+1 nt+2],2) = [0 0];
 end
 
 SS.WaveStim.SampleRate = fs;
